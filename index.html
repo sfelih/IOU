@@ -37,6 +37,34 @@
 </head>
 <body>
     <h1>Next Coffee is Paid by</h1>
-    <button onclick="this.textContent = this.textContent === 'Clemens' ? 'Sebastian' : 'Clemens'">Clemens</button>
+    <button id="btn">...</button>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-database.js";
+
+        const app = initializeApp({
+            apiKey: "AIzaSyCE4a_MzFeJhZJhCUEVaiN-K9TlLBfTflc",
+            authDomain: "fbiou-sfe.firebaseapp.com",
+            databaseURL: "https://fbiou-sfe-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "fbiou-sfe",
+            storageBucket: "fbiou-sfe.firebasestorage.app",
+            messagingSenderId: "423457597508",
+            appId: "1:423457597508:web:2d31cc0adc92ff3c69f411"
+        });
+
+        const db = getDatabase(app);
+        const coffeeRef = ref(db, "coffee");
+        const btn = document.getElementById("btn");
+
+        onValue(coffeeRef, (snapshot) => {
+            btn.textContent = snapshot.val() || "Clemens";
+        });
+
+        btn.addEventListener("click", () => {
+            const next = btn.textContent === "Clemens" ? "Sebastian" : "Clemens";
+            set(coffeeRef, next);
+        });
+    </script>
 </body>
 </html>
